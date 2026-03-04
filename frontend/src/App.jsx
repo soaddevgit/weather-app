@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { WeatherCard } from './components/WeatherCard';
+import { ForecastRow } from './components/ForecastRow';
 import { SearchBar } from './components/SearchBar';
 import { useWeather } from './hooks/useWeather';
 import './index.css';
@@ -55,7 +56,10 @@ function App() {
                 {error && <div className="ErrorPanel">Oops: {error}</div>}
 
                 {!loading && !error && data && (
-                    <WeatherCard data={data} />
+                    <div className="ResultsContainer">
+                        <WeatherCard data={data} />
+                        <ForecastRow forecast={data.forecast} />
+                    </div>
                 )}
 
                 {!loading && !error && !data && (

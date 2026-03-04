@@ -250,3 +250,336 @@ body.theme-sunny .SearchContainer__btn {
     transform: translateY(0);
   }
 }
+
+.ResultsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+/* ------------------------
+   WEATHER ICONS ANIMATIONS V2
+------------------------ */
+.WeatherIcon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto -1rem;
+  /* Margen negativo para acercarlo a la temperatura */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Sol animado (Pulsación, giro y rayos flotantes) */
+.sun {
+  width: 60px;
+  height: 60px;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #FFD700, 0 0 40px #FF8C00;
+  animation: pulseSun 3s infinite alternate ease-in-out;
+  position: relative;
+}
+
+/* Rayos solares orbitando */
+.sun::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border-radius: 50%;
+  border: 3px dashed rgba(255, 230, 0, 0.6);
+  animation: spinRays 12s infinite linear;
+}
+
+@keyframes spinRays {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseSun {
+  from {
+    transform: scale(0.95);
+    box-shadow: 0 0 15px #FFD700, 0 0 35px #FF8C00;
+  }
+
+  to {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #FFD700, 0 0 50px #FF8C00;
+  }
+}
+
+/* Base de Nube (Flotante) */
+.cloud {
+  width: 80px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50px;
+  position: relative;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  animation: floatCloud 4s infinite ease-in-out;
+  z-index: 2;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 40px;
+  height: 40px;
+  top: -20px;
+  left: 10px;
+}
+
+.cloud::after {
+  width: 50px;
+  height: 50px;
+  top: -30px;
+  right: 12px;
+}
+
+@keyframes floatCloud {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+/* Modificadores de Lluvia y Tormenta V2 */
+.icon-rain .cloud {
+  background: #B0C4DE;
+  /* Nube más gris/azulada */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* El Rayo de Tormenta destellando asincránicamente en la nube */
+.icon-rain .cloud::after {
+  animation: thunderFlash 5s infinite ease-out;
+}
+
+@keyframes thunderFlash {
+
+  0%,
+  90%,
+  98% {
+    background: #B0C4DE;
+    box-shadow: none;
+  }
+
+  92%,
+  96% {
+    background: #FFFFFF;
+    box-shadow: 0 0 30px #FFF, 0 0 60px #E0FFFF;
+  }
+}
+
+.rain-drops {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: space-evenly;
+  z-index: 1;
+}
+
+.drop {
+  width: 3px;
+  height: 12px;
+  background: #E0FFFF;
+  border-radius: 2px;
+  animation: fallRain 1s infinite linear;
+  opacity: 0;
+}
+
+/* Desfasar la caída de las gotas */
+.drop:nth-child(1) {
+  animation-delay: 0.1s;
+  animation-duration: 0.9s;
+}
+
+.drop:nth-child(2) {
+  animation-delay: 0.5s;
+  animation-duration: 1.1s;
+}
+
+.drop:nth-child(3) {
+  animation-delay: 0.2s;
+  animation-duration: 1.0s;
+}
+
+.drop:nth-child(4) {
+  animation-delay: 0.6s;
+  animation-duration: 0.8s;
+}
+
+@keyframes fallRain {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(35px);
+    opacity: 0;
+  }
+}
+
+/* ------------------------
+   COMPONENTE: ForecastRow
+------------------------ */
+.ForecastRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.ForecastCard {
+  flex: 1;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+/* Cascade animation effect for each card */
+.ForecastCard:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.ForecastCard:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.ForecastCard__date {
+  font-size: 1rem;
+  margin: 0 0 1rem 0;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+
+.ForecastCard__temp {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.ForecastCard__cond {
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.8;
+  text-transform: capitalize;
+}
+
+/* Mini Icons for Forecast */
+.ForecastCard__icon {
+  height: 50px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(0.6);
+}
+
+.mini-sun {
+  width: 40px;
+  height: 40px;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #FFD700;
+}
+
+.mini-cloud {
+  width: 50px;
+  height: 20px;
+  background: #FFF;
+  border-radius: 50px;
+  position: relative;
+}
+
+.mini-cloud::before {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  top: -12px;
+  left: 8px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.mini-cloud::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  top: -18px;
+  right: 8px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.mini-icon-rain .mini-cloud {
+  background: #B0C4DE;
+}
+
+.mini-rain-drops {
+  position: absolute;
+  top: 30px;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.mini-drop {
+  width: 2px;
+  height: 8px;
+  background: #E0FFFF;
+  animation: fallRain 1s infinite linear;
+}
+
+.mini-drop:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.mini-drop:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.mini-drop:nth-child(3) {
+  animation-delay: 0.5s;
+}

@@ -46,7 +46,12 @@ export const getWeather = async (req, res, next) => {
             temperatureNumber: weatherData.current.temp_c,
             condition: weatherData.current.condition.text,
             humidity: weatherData.current.humidity,
-            wind: weatherData.current.wind_kph
+            wind: weatherData.current.wind_kph,
+            forecast: weatherData.forecast.map(day => ({
+                date: day.date,
+                temperatureText: `${day.temp_c}°C`,
+                condition: day.condition.text
+            }))
         };
 
         // 5. Guardar en caché (Time-to-Live 10 minutos = 600 segundos)
