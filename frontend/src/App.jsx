@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { WeatherCard } from './components/WeatherCard';
 import { ForecastRow } from './components/ForecastRow';
 import { SearchBar } from './components/SearchBar';
+import { AmbientBackground } from './components/AmbientBackground';
 import { useWeather } from './hooks/useWeather';
 import './index.css';
 
@@ -45,30 +46,33 @@ function App() {
     }, [data]);
 
     return (
-        <div className="App">
-            <header className="App-header">
-                <h1 className="App-title">Weather<span className="App-title-highlight">Now</span></h1>
+        <>
+            <AmbientBackground />
+            <div className="App">
+                <header className="App-header">
+                    <h1 className="App-title">Weather<span className="App-title-highlight">Now</span></h1>
 
-                <SearchBar onSearch={searchCity} history={history} />
+                    <SearchBar onSearch={searchCity} history={history} />
 
-                {loading && <div className="Loader">Buscando el mejor clima...</div>}
+                    {loading && <div className="Loader">Buscando el mejor clima...</div>}
 
-                {error && <div className="ErrorPanel">Oops: {error}</div>}
+                    {error && <div className="ErrorPanel">Oops: {error}</div>}
 
-                {!loading && !error && data && (
-                    <div className="ResultsContainer">
-                        <WeatherCard data={data} />
-                        <ForecastRow forecast={data.forecast} />
-                    </div>
-                )}
+                    {!loading && !error && data && (
+                        <div className="ResultsContainer">
+                            <WeatherCard data={data} />
+                            <ForecastRow forecast={data.forecast} />
+                        </div>
+                    )}
 
-                {!loading && !error && !data && (
-                    <div className="EmptyState">
-                        Ingresa una ciudad para ver el reporte del tiempo con estilo Premium.
-                    </div>
-                )}
-            </header>
-        </div>
+                    {!loading && !error && !data && (
+                        <div className="EmptyState">
+                            Ingresa una ciudad para ver el reporte del tiempo con estilo Premium.
+                        </div>
+                    )}
+                </header>
+            </div>
+        </>
     );
 }
 
