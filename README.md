@@ -34,14 +34,4 @@ El objetivo principal de este proyecto era salir de la "típica app del clima b�
 4. Abre `http://localhost:3000` en tu navegador.
 5. (Para apagarlo solo corre `docker compose down`).
 
----
-
-## 📝 Notas para mi yo del futuro (o para ti si andas chismeando el repo)
-*   **Historial de Búsquedas:** Se guardan en el `localStorage` del navegador para no meter bases de datos SQL innecesarias en un proyecto de prueba.
-*   **Despliegue (Hosting)**: Si alguna vez quiero subir esto, lo más barato/fácil sería separar los componentes:
-    1.  Subir la carpeta `/frontend` a **Vercel** o **Netlify**.
-    2.  Subir `/backend` a **Render** o **Railway**.
-    3.  Usar **Upstash** (gratis) para obtener una URL de Redis y pasársela al backend.
-    *(Si me siento geek, puedo rentar un VPS de $5 en DigitalOcean y correr el `docker compose` ahí adentro y listo).*
-
 ¡Eso es todo! Siéntete libre de navegar el código y ver cómo funcionan las animaciones CSS. 🎈
