@@ -1,5 +1,7 @@
 # 🌤️ Weather App (Proyecto de Práctica)
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 ¡Hola! 👋 Este es un proyecto de práctica (pero muy bien armado) donde construí una aplicación del clima enfocada en probar cosas chulas de Front-end y una arquitectura back-end limpia y dockerizada.
 
 ![Weather App Snapshot](./frontend/public/cover.png) *(Imagina un screenshot súper genial aquí)*
@@ -49,3 +51,7 @@ Para asegurar que esta aplicación cuente con una base sólida y escalable, impl
 5. (Para apagarlo solo corre `docker compose down`).
 
 ¡Eso es todo! Siéntete libre de navegar el código y ver cómo funcionan las animaciones CSS. 🎈
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia **MIT** - mira el archivo [LICENSE](LICENSE) para más detalles. (En resumen: eres libre de usar, modificar y comercializar este código).
