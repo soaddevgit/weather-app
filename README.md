@@ -4,7 +4,7 @@
 
 ¡Hola! 👋 Este es un proyecto de práctica (pero muy bien armado) donde construí una aplicación del clima enfocada en probar cosas chulas de Front-end y una arquitectura back-end limpia y dockerizada.
 
-![Weather App Snapshot](./frontend/public/cover.png) *(Imagina un screenshot súper genial aquí)*
+![Weather App Snapshot](./frontend/public/demo.gif)
 
 ## 🎮 ¿De qué trata?
 
@@ -37,11 +37,11 @@ Para asegurar que esta aplicación cuente con una base sólida y escalable, impl
 *   **Manipulación Dinámica del DOM Estilizado:** Al recibir una respuesta de clima, React inyecta pragmáticamente modificadores de estilo en la etiqueta global `<body>` (ej. `.theme-rainy`). Esto actúa como un gatillo que altera múltiples **variables HSL CSS globales**.
 *   **Animaciones Avanzadas y Performantes:** Implementé keyframes complejos que incluyen: mallas de degradado en movimiento perpetuo (ampliando el `background-size`), filtros de desenfoque masivos (`blur(80px)`) rotativos para dar efecto de esferas 3D inyectadas en pseudo-clases, rotación matemática de pseudo-bordes en los iconos y desfase asincrónico (animation-delay) para crear cortinas realistas de lluvia. Todo procesado mediante aceleración de hardware en el motor de estilos del navegador, reduciendo el JS a cero.
 
-## � Cómo correrlo en tu compu
+## 📦 Cómo correrlo localmente
 
 ¡Es facilísimo si tienes Docker Compose v2!
 
-1. Clona esto.
+1. Clona este repositorio.
 2. Abre la terminal en la carpeta principal.
 3. Corre el comando maestro:
     ```bash
